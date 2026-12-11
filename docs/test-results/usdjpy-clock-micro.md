@@ -87,3 +87,29 @@ M4 +0.005/+0.004. No feature was nominated, so B's holdout never ran.
 It needs its own pre-registered plan: Tokyo fix only, a single window pair, a holdout that is genuinely new
 (forward demo or the 2026-12+ data once there is enough of it), and a bar set on a realistic gain pace
 (dollars per week against drawdown), not trade count.
+
+## Appendix: earlier USDJPY result carried over from the deleted `usdjpy-test` branch
+
+That branch (never merged, last commit 2026-09-26) pre-registered three lab hypotheses on USDJPY and ran them
+once. They are recorded here so the result is not lost when the branch is deleted. The lab adaptation
+(`scripts/signal_lab.py --symbol=USDJPY`, `--windows=jpy`, `--gate-points`, `--hypotheses`) is **not**
+preserved; it lived only on that branch.
+
+- Setup: 12 fixed 28-day windows (2021-04-06 .. 2026-08-04, every ~6 months), London/NY 08-18 UTC, entry =
+  first tick with spread <= 5 points within 15 s (the live 0.5-point gate fired on ~0% in 2023-10..2026-04),
+  EURUSD slippage reused (stops 0.09 pip past, targets 0.04 pip short; unmeasured for USDJPY).
+- Bar, per hypothesis: pooled net pips/trade > 0 after slippage, AND edge over same-tick random > 0, AND net
+  positive in >= 2/3 of the windows with >= 50 trades. Judged once.
+
+| hypothesis | trades | win % | net pip/trade | edge vs random | windows net + | verdict |
+|---|---|---|---|---|---|---|
+| H1 live single-timeframe vote (MACD 1.0 + SMA 5/20 1.0 + RSI(7) 2.5), M1, +3/-3 pip | 32,025 | 47.18 | -0.236 | +0.082 | 1/11 | FAIL |
+| H2 KAMA(10,2,30) 3-bar slope + ATR10/ATR100 >= 1.3, M1, +3/-3 pip | 11,558 | 45.93 | -0.311 | +0.012 | 1/11 | FAIL |
+| H3 same as H2 on M5 bars, +5/-5 pip | 4,588 | 46.64 | -0.402 | -0.089 | 2/11 | FAIL |
+| random direction, M1 ticks, +3/-3 | 132,128 | 46.06 | -0.304 | 0 | 0/11 | -- |
+| random direction, M5 ticks, +5/-5 | 26,458 | 47.23 | -0.343 | 0 | 0/11 | -- |
+
+The 2025-04 window (1.8 pip spread regime) gave 7 / 0 / 2 trades and counted as a window with no trades.
+The planned H4 arm (the live configuration through `backtest_exit_strategy.py --full-lifecycle` with a 5-point
+spread-wait gate on the same 12 windows) was never run. Read together with this report: the live-vote signal
+beats random by +0.08 pip at best, below the roughly 0.09 pip slippage plus up to 0.5 pip spread it pays.
