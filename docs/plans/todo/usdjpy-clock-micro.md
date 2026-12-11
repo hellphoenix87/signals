@@ -120,3 +120,33 @@ positive in >= 4 of the 5 usable holdout windows, AND the edge over the same-tic
     entry (spread <= 5 pts within 15 s) 94-100% in 2021-22, 2024-10, 2025-10, 2026; 53.6% in 2023-10,
     68.1% in 2024-04, 0.1% in 2025-04 (excluded from the bar, as registered).
   - Caveat: C6 holiday handling is Mon-Fri only (holidays ignored); M1 `spread` is the bar's recorded spread.
+- Phase 2 (run once, `scripts/usdjpy_clock_micro_run.py`, raw output `backtest_results/usdjpy_clock_micro_phase2.txt`):
+  **nothing passes.**
+
+  A. Clock slots (tune 2021-23 sets the direction; holdout 2024-26-11 judged, bar: net > 0, one-sided t >= 2.4,
+  >= 60% of holdout quarters positive):
+
+  | slot | tune mean gross (pip), t | nominated | holdout net pip/trade, t | quarters + | verdict |
+  |---|---|---|---|---|---|
+  | C1 Tokyo 09:40-09:55 | +1.441, +3.95 (BUY) | yes | +0.246, +0.61 (n=754) | 58% | FAIL |
+  | C2 Tokyo 09:55-10:10 | -1.768, -5.24 (SELL) | yes | +0.722, +1.77 (n=753) | 58% | FAIL |
+  | C3 London 08:00-08:15 | -0.716, -2.06 (SELL) | yes | -0.012, -0.03 (n=754) | 42% | FAIL |
+  | C4 NY 08:30-08:45 | +0.586, +0.72 | no | -- | -- | dropped |
+  | C5 London 15:30-16:00 | +0.282, +0.53 | no | -- | -- | dropped |
+  | C6 month-end 15:30-16:00 | +0.334, +0.18 (n=108) | no | -- | -- | dropped |
+
+  B. Microstructure (tune = first 6 windows, nominate if pooled |rho| >= 0.02 and sign agrees in >= 5/6):
+
+  | feature | tune pooled rho (300 s) | sign agreement | verdict |
+  |---|---|---|---|
+  | M1 tick count | +0.0170 | 4/6 | dropped |
+  | M2 tick imbalance | -0.0114 | 6/6 | dropped (|rho| < 0.02) |
+  | M3 spread change | -0.0028 | 3/6 | dropped |
+  | M4 update acceleration | -0.0001 | 4/6 | dropped |
+
+  60 s horizon (reported only): tune/holdout rho M1 +0.011/+0.001, M2 -0.005/-0.014, M3 +0.000/-0.006,
+  M4 +0.005/+0.004. No holdout test ran for B because no feature was nominated.
+
+  Cost model notes: slot costs use the M1 bar `spread` field (buy pays the first bar's spread, sell the last
+  bar's) + 0.09 pip; B uses the full entry spread (half in, half out) + 0.09 pip, with random-direction gross
+  edge taken as exactly 0.
