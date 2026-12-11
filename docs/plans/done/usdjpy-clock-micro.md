@@ -1,6 +1,6 @@
 # USDJPY M1: clock-time slots and tick microstructure (pre-registered)
 
-Status: todo (branch `usdjpy-clock-micro`, off master; written 2026-12-11, MVP/POC mode)
+Status: done (branch `usdjpy-clock-micro`, off master; written 2026-12-11, MVP/POC mode)
 
 ## Goal
 
@@ -120,6 +120,7 @@ positive in >= 4 of the 5 usable holdout windows, AND the edge over the same-tic
     entry (spread <= 5 pts within 15 s) 94-100% in 2021-22, 2024-10, 2025-10, 2026; 53.6% in 2023-10,
     68.1% in 2024-04, 0.1% in 2025-04 (excluded from the bar, as registered).
   - Caveat: C6 holiday handling is Mon-Fri only (holidays ignored); M1 `spread` is the bar's recorded spread.
+- Phase 3: write-up docs/test-results/usdjpy-clock-micro.md, README entry, plan moved to done.
 - Phase 2 (run once, `scripts/usdjpy_clock_micro_run.py`, raw output `backtest_results/usdjpy_clock_micro_phase2.txt`):
   **nothing passes.**
 
