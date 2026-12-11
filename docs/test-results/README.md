@@ -34,6 +34,7 @@ All runs so far were made against real MT5 historical data (`MetaQuotes-Demo`, E
 | [spread-wait-entry.md](spread-wait-entry.md) | Single-timeframe, wait up to 15 s for zero spread (Test O) | Full-lifecycle, pre-registered, 12 unseen windows | 2026-09-25 |
 | [exit-tuning-limits-and-entry-focus.md](exit-tuning-limits-and-entry-focus.md) | Live config; cap at BE, +$0.20 / +$1 profit locks; trade-phase breakdown; signal-quality hand-off | Full-lifecycle, 2 windows + 14-window phase analysis | 2026-09-26 |
 | [entry-timing-and-rsi-fade-m5.md](entry-timing-and-rsi-fade-m5.md) | Entry timing at M1; signal-lab screens; M5 RSI-fade system (Tests P1, P1b, P2) -- **abandoned** | Barrier-game screens + full-lifecycle, 24 unseen windows | 2026-09-26 |
+| [cross-timeframe-screen.md](cross-timeframe-screen.md) | RSI/Bollinger fade, Donchian breakout, KAMA+vol exp on M5-H1, 6 majors, ATR exits -- **smoke screen, 0/20 eligible** | Candle replay on M1 paths, 2015-2020 | 2026-09-26 |
 | [m1-momentum-entry-screen.md](m1-momentum-entry-screen.md) | M1 momentum triggers (Keltner, Supertrend, KAMA, Hull, Aroon, ROC) x strength filters x session hours -- **nothing passes** | Signal-lab barrier-game screen, 14 spent windows | 2026-09-26 |
 | [momentum-exit-grid-and-m5.md](momentum-exit-grid-and-m5.md) | Momentum candidates x 23 fixed/trailing exits (tune/holdout), plus M5 extrapolation from candles -- **smoke screen, no pass** | Signal-lab exit grid + candle replay, 14 spent windows | 2026-09-26 |
 
