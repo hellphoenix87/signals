@@ -108,4 +108,15 @@ positive in >= 4 of the 5 usable holdout windows, AND the edge over the same-tic
 - One PR at the end, the user merges.
 
 ## QA
-(filled in as the phases run)
+- Phase 1 (harness `scripts/usdjpy_clock_micro.py`; coverage/sanity only, no outcome evaluated; caches in
+  `backtest_results/`): re-run from the caches prints identical tables.
+  - M1 bars 2,201,497, 2021-01-04 .. 2026-11-30 UTC (2026-12 never fetched).
+  - Slot days (both boundary bars present): C1 1531, C2 1530, C3 1532, C4 1532, C5 1532, C6 213 (tune ~777 /
+    holdout ~754; C6 108 / 105), roughly 258-260 per full year.
+  - Timezone check on activity only: London 08:00 bar tick volume is 1.72x the prior 15 min in winter and
+    1.73x in summer, so broker -> UTC -> local conversion is DST-correct. Volume by UTC hour peaks 13-14
+    (NY) and 7-8 (London), troughs 21-22.
+  - Microstructure windows (13,200 London/NY closes each): features present on 99.9-100% of closes; gated
+    entry (spread <= 5 pts within 15 s) 94-100% in 2021-22, 2024-10, 2025-10, 2026; 53.6% in 2023-10,
+    68.1% in 2024-04, 0.1% in 2025-04 (excluded from the bar, as registered).
+  - Caveat: C6 holiday handling is Mon-Fri only (holidays ignored); M1 `spread` is the bar's recorded spread.
