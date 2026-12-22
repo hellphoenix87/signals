@@ -111,7 +111,9 @@ Treat any single-window win with suspicion: widening this cap looked excellent o
 (+$1,124 / +$3,209) and reversed hard on W3/W4 (-$595 / -$1,350). See
 [test-results/staircase-trail-w3-w4-confirmation.md](test-results/staircase-trail-w3-w4-confirmation.md).
 
-## 8. `docs/plans/in-progress/project-refactor-sweep.md` never finished
+## 8. `docs/plans/in-progress/project-refactor-sweep.md` never finished -- RESOLVED 2026-12-22
+
+Closed as superseded; the plan is now in `docs/plans/done/`. Original note:
 
 Stalled after Subphase 5.3 on 2026-09-13; 5.4 and 5.5 (both pure test backfill, on
 `ProfitExitManager`'s BE-arming path and `LossExitManager`'s recovered-after-unprofitable path)

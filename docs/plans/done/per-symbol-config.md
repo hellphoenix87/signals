@@ -1,6 +1,14 @@
 # Per-symbol config: each pair gets its own settings, starting with USDJPY
 
-Status: in progress (branch `per-symbol-config`, off master; written 2026-09-26)
+Status: done -- closed 2026-12-22 with Phases 4-5 not run (written 2026-09-26)
+
+## Close-out (2026-12-22)
+
+- On `master`: the per-symbol config mechanism (Phase 1), the `USDJPYConfig` overrides and lot-sizing fix
+  (Phase 2), and Phase 3 development run 1 (break-even: 10,748 trades, -$0.012/trade, 3/6 windows positive).
+- Not run: Phase 4 (confirmation) and Phase 5 (write-up). USDJPY M1 research was closed by the stop rule in
+  [usdjpy-clock-micro.md](usdjpy-clock-micro.md), so there is no settled USDJPY config to confirm.
+- `Config.SYMBOLS` is still `["EURUSD"]`; USDJPY does not trade live.
 
 ## Goal
 

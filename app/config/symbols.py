@@ -1,4 +1,4 @@
-"""Per-symbol configs (docs/plans/in-progress/per-symbol-config.md).
+"""Per-symbol configs (docs/plans/done/per-symbol-config.md).
 
 `Config` is the EURUSD config and the template for every other pair. A pair that needs different
 settings gets a subclass here: it inherits every EURUSD setting and overrides only what differs, each

@@ -1,6 +1,11 @@
 # Project Refactor Sweep
 
-Status: in-progress
+Status: done -- closed 2026-12-22 as superseded, with Subphases 5.4 and 5.5 not run
+
+Close-out (2026-12-22): 5.4 (`ProfitExitManager` break-even arming) and 5.5 (`LossExitManager` recovery exit)
+were test-only backfills that never ran; the exit managers have changed substantially since (see
+[tech-debt-sweep.md](tech-debt-sweep.md)). The open questions below are kept as historical notes and were
+not re-checked against current code.
 Triage: elevated — Phases 2-4 touch exit-strategy money logic (`exit_strategies/managers`, `broker.py`) and the orchestrator's control flow (`SignalOrchestrator`, `app/factory.py`-adjacent DI wiring), which spans multiple subsystems (exit strategies + trade execution + API composition root) even though each individual subphase is small.
 
 ## Goal
