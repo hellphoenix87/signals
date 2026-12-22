@@ -1,6 +1,6 @@
 # Seven majors: does an H4 or daily trend predict the next 4-16 hours? (pre-registered)
 
-Status: todo (written 2026-12-22, MVP/POC mode). Nothing has been run; no outcome has been computed.
+Status: done -- all three rules fail (written and run 2026-12-22, MVP/POC mode).
 Replaces the USDJPY-only plan merged in PR #87, before that plan was run.
 
 ## Goal
@@ -121,4 +121,4 @@ This is a candle-based screen, not production code.
 - Post-run split (descriptive, judges nothing): cost is about 0.0142-0.0148 ATR per trade. Gross direction
   is -0.0035 / -0.0076 (T1), -0.0024 / -0.0127 (T2) and +0.0020 / +0.0012 (T3) in P1 / P2. So the daily
   rules were slightly wrong even before cost, and the H4 rule's gross is about 1/7 to 1/12 of cost.
-
+- Phase 3: write-up docs/test-results/majors-trend-h4-d1.md, README entry, plan moved to done.
