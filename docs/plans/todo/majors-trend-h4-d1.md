@@ -102,4 +102,6 @@ lot that implies per pair (it may be below the broker's 0.01 minimum).
 This is a candle-based screen, not production code.
 
 ## QA
-(filled in as the phases run)
+- Phase 1 (harness `scripts/majors_trend_h4_d1.py`, counts only, committed before the run): all seven pairs
+  have about 4,133 days from 2011-01-03; 11-13 days per pair (0.3%) lack a 04:00 or 16:00 H4 bar. About 259
+  T1/T2 trades and 1,036 T3 trades per pair and full year, stable across 2011-2026.
